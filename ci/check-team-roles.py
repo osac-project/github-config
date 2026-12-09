@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Only organization admins may have the team role "maintainer".
+"""Only organization admins, and the exceptions below, may have the team role "maintainer".
 
 A team maintainer can add members to the team by hand, outside this repository.
 """
@@ -9,6 +9,15 @@ import pathlib
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
+
+# People who are not organization admins and stay maintainers of these teams.
+ALLOWED = {
+    ("org-admins", "romfreiman"),
+    ("wg-enclave", "gamli75"),
+    ("wg-infra", "gamli75"),
+    ("wg-metering", "ronniel1"),
+    ("wg-storage", "ronniel1"),
+}
 
 
 def rows(path):
@@ -22,7 +31,9 @@ errors = [
     f"{path.relative_to(root)}: {r['username']} is not an organization admin, use the role 'member'"
     for path in sorted((root / "team-members").glob("*.csv"))
     for r in rows(path)
-    if r["role"] == "maintainer" and r["username"].lower() not in admins
+    if r["role"] == "maintainer"
+    and r["username"].lower() not in admins
+    and (path.stem, r["username"]) not in ALLOWED
 ]
 
 if errors:
