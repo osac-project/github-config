@@ -28,7 +28,7 @@ When a commit is pushed to the `main` branch (e.g., when a pull request merges),
 
 - Every pull request to the default branch needs an approval of `github-config-owners` (a team of one person, `team-members/github-config-owners.csv`): the ruleset `owner-review` in `repositories.tf`. The author of a pull request cannot approve it, and the team has one member, so a pull request written by that owner can only be merged by an organization admin, who bypasses the ruleset (the owner is one). Add a second person to `team-members/github-config-owners.csv` to change that.
 - A pull request **merges by itself** once it has what it needs: the owner's approval, the team's approval for a team file, the other approvals and a green `pre-commit`. `.github/workflows/auto-merge.yaml` turns on GitHub's auto-merge for every pull request to the default branch that is not a draft, each time `pre-commit` has run for it (it runs when `pre-commit` ends, as a run of the default branch, so it adds no row to a pull request); GitHub merges it the moment the rules are met. A new commit drops the approvals (`dismiss_stale_reviews`), so nothing changes after it was reviewed. To keep a pull request from merging, make it a draft or request changes. The merge is made with the workflow's token, which starts no workflow, so `apply.yaml` follows on its schedule (every 4 hours) or by hand.
-- A change to `team-members/<team>.csv` also needs an approval from that team (`CODEOWNERS`), so that a team decides who joins it. A team that is secret or has no access to this repository cannot be a code owner (`fulfillment-wg`, `observability-wg`, `personas-wg`, `documentation-wg`, `org-admins`, `ci-duty`): its file has no rule and needs only the owners' approval.
+- A change to `team-members/<team>.csv` also needs an approval from that team (`CODEOWNERS`), so that a team decides who joins it. A team that is secret or has no access to this repository cannot be a code owner (`observability-wg`, `personas-wg`, `documentation-wg`, `org-admins`, `ci-duty`): its file has no rule and needs only the owners' approval.
 - When you add a team to `teams.csv` with `contributor` set to `true` and a `closed` privacy, add a line for its file to `CODEOWNERS` (`/team-members/<team>.csv @osac-project/<team>`).
 
 ### Let a team approve changes (be a maintainer)?
@@ -47,10 +47,17 @@ The point of the team is `osac`'s CODEOWNERS: a follow-up change to that file wi
 - The provider cannot set `includeChildTeamMembers` (and the team has no field to read it back), so `.github/workflows/apply.yaml` sets all of it with the GraphQL mutation `updateTeamReviewAssignment` after every apply, scheduled ones included. `github_team_settings.maintainers` is gone from the configuration (`removed` block, nothing destroyed).
 - The teams that own a folder in CODEOWNERS (`wg-infra`, `wg-vmaas`, ...) are requested and notified as usual.
 
+### Who can add people?
+
+People are added to the organization and to teams in two ways only: a pull request to this
+repository, or an organization admin. A team `maintainer` can add members by hand, so the
+role `maintainer` is allowed in `team-members/*.csv` only for organization admins (the
+`admin` rows of `members.csv`); `pre-commit` checks it.
+
 ### Add an organization member to a team?
 
 1. Open `team-members/<team>.csv`
-1. Add a new line of the form `<username>,<role>`, where `<role>` should be `member`.
+1. Add a new line of the form `<username>,<role>`, where `<role>` is `member` (see above).
 
 Which team? Teams follow the OSAC engineering roster:
 
@@ -60,9 +67,6 @@ Which team? Teams follow the OSAC engineering roster:
 - `managers`, `architects`, `wg-leads`: role teams across all working groups. `managers`
   also has admin on the main repositories and ruleset bypass (see below).
 - `ci-duty`: CI duty and merge assistance (see below).
-- `fulfillment-wg`: legacy team with no repository access. It is kept only because the
-  hypershift1 cluster (`osac-project/managed-cluster-config`) uses it for OAuth login,
-  RBAC, ArgoCD and Vault. Don't add people to it for repository access.
 
 ### Give someone runner management or merge-queue bypass without making them an org owner?
 

@@ -3,7 +3,7 @@
 # A change to the member file of a team needs an approval from that team (any member except the author), so a team decides
 # who joins it. The team must be visible (closed) and have write access to this repository, which the teams below have
 # (the contributor teams of teams.csv). A team that cannot be an owner (secret, or without access) has no rule here, and its
-# file needs only the owners' approval: ci-duty, documentation-wg, fulfillment-wg, observability-wg, org-admins, personas-wg.
+# file needs only the owners' approval: ci-duty, documentation-wg, observability-wg, org-admins, personas-wg.
 #
 # Every pull request to the default branch also needs an approval of github-config-owners (the ruleset "owner-review" in
 # repositories.tf), which CODEOWNERS cannot say: it takes one owner per path, not two.

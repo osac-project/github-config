@@ -1,6 +1,5 @@
 name,description,privacy,contributor,maintainer
 org-admins,Organization Administrators,secret,false,false
-fulfillment-wg,Fulfillment working group,secret,false,false
 observability-wg,observability working group,secret,false,false
 personas-wg,Personas working group,secret,false,false
 documentation-wg,Documentation working group,secret,false,false
