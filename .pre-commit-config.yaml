@@ -29,7 +29,7 @@ repos:
         entry: ./ci/tofu-local-hook.sh
       - id: team-roles
         pass_filenames: false
-        name: only organization admins are team maintainers
+        name: who may be a team maintainer
         language: script
         files: ^(members\.csv|team-members/.*\.csv)$
         entry: ./ci/check-team-roles.py

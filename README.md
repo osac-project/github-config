@@ -52,7 +52,8 @@ The point of the team is `osac`'s CODEOWNERS: a follow-up change to that file wi
 People are added to the organization and to teams in two ways only: a pull request to this
 repository, or an organization admin. A team `maintainer` can add members by hand, so the
 role `maintainer` is allowed in `team-members/*.csv` only for organization admins (the
-`admin` rows of `members.csv`); `pre-commit` checks it.
+`admin` rows of `members.csv`) and for the exceptions listed in `ci/check-team-roles.py`;
+`pre-commit` checks it.
 
 ### Add an organization member to a team?
 
