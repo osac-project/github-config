@@ -200,6 +200,9 @@ variable "environments" {
       protected_branches     = optional(bool, true)
       custom_branch_policies = optional(bool, false)
     }))
+    # Branches allowed to deploy to the environment, and so to read its secrets. Needs
+    # deployment_branch_policy with custom_branch_policies set to true.
+    branch_patterns = optional(list(string), [])
   }))
   default = []
 
