@@ -10,7 +10,7 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 
-# People who are not organization admins and stay maintainers of these teams.
+# People who are not organization admins and stay maintainers of these teams (usernames in lower case).
 ALLOWED = {
     ("org-admins", "romfreiman"),
     ("wg-enclave", "gamli75"),
@@ -33,7 +33,7 @@ errors = [
     for r in rows(path)
     if r["role"] == "maintainer"
     and r["username"].lower() not in admins
-    and (path.stem, r["username"]) not in ALLOWED
+    and (path.stem, r["username"].lower()) not in ALLOWED
 ]
 
 if errors:
