@@ -171,7 +171,7 @@ module "repo_fulfillment_service" {
     { context = "e2e-vmaas-full-install / e2e", integration_id = 15368 },
   ]
   ruleset_bypass_team_ids = [github_team.all["managers"].id]
-  push_allowances         = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances         = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments            = [{ name = "e2e-test" }]
   pages = {
     build_type = "workflow"
@@ -442,7 +442,7 @@ module "repo_cloudkit_operator" {
     { context = "e2e-vmaas-full-install / e2e", integration_id = 15368 },
   ]
   ruleset_bypass_team_ids = [github_team.all["managers"].id]
-  push_allowances         = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances         = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments            = [{ name = "e2e-test" }]
 }
 
@@ -466,7 +466,7 @@ module "repo_cloudkit_aap" {
     { context = "e2e-vmaas-full-install / e2e", integration_id = 15368 },
   ]
   ruleset_bypass_team_ids = [github_team.all["managers"].id]
-  push_allowances         = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances         = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments            = [{ name = "e2e-test" }]
 }
 
@@ -508,7 +508,7 @@ module "repo_osac_installer" {
 
   required_approvals      = null
   ruleset_bypass_team_ids = [github_team.all["managers"].id]
-  push_allowances         = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances         = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments            = [{ name = "e2e-test" }]
 }
 
@@ -704,7 +704,7 @@ module "repo_bare_metal_operator" {
       permission = "admin"
     }
   ]
-  push_allowances = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
 }
 
 module "repo_osac_workspace" {
@@ -734,7 +734,7 @@ module "repo_cluster_tool" {
       permission = "admin"
     }
   ]
-  push_allowances = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
 }
 
 module "repo_osac_csi_driver" {
@@ -753,6 +753,6 @@ module "repo_osac_csi_driver" {
     }
   ]
   required_approvals = null
-  push_allowances    = ["/openshift-merge-robot", "osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
+  push_allowances    = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments       = [{ name = "e2e-test" }]
 }
