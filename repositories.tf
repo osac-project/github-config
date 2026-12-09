@@ -140,6 +140,9 @@ module "repo_managed_cluster_config" {
   name                = "managed-cluster-config"
   use_public_template = false
   description         = "Configuration for OpenShift cluster running ACM w/ Hosted Control Planes"
+  # The hypershift1 cluster is no longer active; archived.
+  archived            = true
+  lock_branch         = true
   contributor_teams   = local.contributor_teams
 }
 
@@ -148,6 +151,9 @@ module "repo_managed_cluster_apps" {
   visibility        = "public"
   name              = "managed-cluster-apps"
   description       = "Argocd apps to deploy resources on the innabox cluster"
+  # The hypershift1 cluster is no longer active; archived.
+  archived          = true
+  lock_branch       = true
   contributor_teams = local.contributor_teams
 }
 
