@@ -762,3 +762,107 @@ module "repo_osac_csi_driver" {
   push_allowances    = ["osac-project/${github_team.all["managers"].name}", "osac-project/org-admins"]
   environments       = [{ name = "e2e-test" }]
 }
+
+module "repo_osac_ai_skills" {
+  source      = "./modules/common_repository"
+  visibility  = "public"
+  name        = "osac-ai-skills"
+  description = "Agent Skills and supporting tooling for OSAC"
+  # The contributor teams, and "maintainers" (the parent of the wg-* teams), as
+  # in osac and osac-test-infra. The workflows in this repository (skillsaw,
+  # check-mandatory-reviewers) stay at action_required for a first-time
+  # contributor's pull request until someone with write access approves them,
+  # and Prow's tide merges only after they have run and passed. Without write
+  # access no member of a working group can approve them, so the pull request
+  # cannot merge.
+  contributor_teams = concat(local.contributor_teams, [github_team.maintainers.name])
+  teams = [
+    {
+      team_id    = github_team.all["managers"].name
+      permission = "admin"
+    },
+    {
+      team_id    = github_team.all["ci-duty"].name
+      permission = github_organization_repository_role.ci_maintainer.name
+    }
+  ]
+  # Prow plugins handle approval via OWNERS (lgtm/approved labels), not native
+  # GitHub reviews, as for enhancement-proposals.
+  required_approvals = null
+  # The checks Prow's tide waits for. A companion change to openshift/release
+  # removes the branch-protection block for this repository
+  # (core-services/prow/02_config/osac-project/osac-ai-skills/_prowconfig.yaml)
+  # so that this module owns the branch protection, as it does for
+  # enhancement-proposals; otherwise the two configurations overwrite each
+  # other on every apply.
+  required_status_checks = [
+    { context = "check-mandatory-reviewers", integration_id = 15368 },
+    { context = "skillsaw", integration_id = 15368 },
+  ]
+  # Documentation-only repository: requiring an up-to-date branch adds no
+  # safety, as for enhancement-proposals.
+  strict_required_status_checks = false
+  ruleset_bypass_team_ids = [
+    github_team.all["managers"].id,
+    github_team.all["ci-duty"].id,
+  ]
+}
+
+# osac-ai-skills already exists. Import it, its collaborators and the labels it
+# already has instead of recreating them: the module's label set overlaps the
+# GitHub default labels the repository was created with, and a create for an
+# existing label fails with 422.
+import {
+  to = module.repo_osac_ai_skills.github_repository.repo
+  id = "osac-ai-skills"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_repository_collaborators.repo_collaborators
+  id = "osac-ai-skills"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["bug"]
+  id = "osac-ai-skills/bug"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["documentation"]
+  id = "osac-ai-skills/documentation"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["duplicate"]
+  id = "osac-ai-skills/duplicate"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["enhancement"]
+  id = "osac-ai-skills/enhancement"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["good first issue"]
+  id = "osac-ai-skills/good first issue"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["help wanted"]
+  id = "osac-ai-skills/help wanted"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["invalid"]
+  id = "osac-ai-skills/invalid"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["question"]
+  id = "osac-ai-skills/question"
+}
+
+import {
+  to = module.repo_osac_ai_skills.github_issue_label.repo_labels["wontfix"]
+  id = "osac-ai-skills/wontfix"
+}
