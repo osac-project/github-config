@@ -24,6 +24,12 @@ When a commit is pushed to the `main` branch (e.g., when a pull request merges),
    Set `<contributor>` to `true` to give the team push access on every repository that uses `local.contributor_teams` in `repositories.tf` (the working group teams), or `false` otherwise.
    Set `<maintainer>` to `true` or `false` (see the next section); a team that is not explicitly authorized to approve changes is `false`.
 
+### Where are the secrets of the apply workflow?
+
+In the environment `tofu` of this repository (Settings, Environments), not in the repository secrets: `AWS_ACCESS_KEY_ID`,
+`AWS_SECRET_ACCESS_KEY` and `CONFIG_APP_SECRET`. Only `main` may use the environment (`environments` of `repo_github_config`
+in `repositories.tf`), so a workflow of another branch cannot read them. Do not add secrets to the repository itself.
+
 ### Who approves a change to this repository?
 
 - Every pull request to the default branch needs an approval of `github-config-owners` (a team of one person, `team-members/github-config-owners.csv`): the ruleset `owner-review` in `repositories.tf`. The author of a pull request cannot approve it, and the team has one member, so a pull request written by that owner can only be merged by an organization admin, who bypasses the ruleset (the owner is one). Add a second person to `team-members/github-config-owners.csv` to change that.
