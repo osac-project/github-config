@@ -13,6 +13,10 @@ root = pathlib.Path(__file__).resolve().parent.parent
 # People who are not organization admins and stay maintainers of these teams (usernames in lower case).
 ALLOWED = {
     ("org-admins", "romfreiman"),
+    ("personas-wg", "alonakaplan"),
+    ("wg-bmaas", "alonakaplan"),
+    ("wg-caas", "alonakaplan"),
+    ("wg-connectivity", "alonakaplan"),
     ("wg-enclave", "gamli75"),
     ("wg-infra", "gamli75"),
     ("wg-metering", "ronniel1"),
