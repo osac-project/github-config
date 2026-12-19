@@ -892,9 +892,5 @@ module "repo_osac_dashboards" {
   ]
   pages = {
     build_type = "workflow"
-    source = {
-      branch = "main"
-      path   = "/"
-    }
   }
 }
