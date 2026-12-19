@@ -877,3 +877,24 @@ import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["wontfix"]
   id = "osac-ai-skills/wontfix"
 }
+
+module "repo_osac_dashboards" {
+  source            = "./modules/common_repository"
+  visibility        = "public"
+  name              = "osac-dashboards"
+  description       = "GitHub Pages dashboards for OSAC working groups"
+  contributor_teams = concat(local.contributor_teams, [github_team.maintainers.name])
+  teams = [
+    {
+      team_id    = github_team.all["managers"].name
+      permission = "admin"
+    }
+  ]
+  pages = {
+    build_type = "workflow"
+    source = {
+      branch = "main"
+      path   = "/"
+    }
+  }
+}
