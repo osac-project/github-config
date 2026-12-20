@@ -835,47 +835,47 @@ import {
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["bug"]
-  id = "osac-ai-skills/bug"
+  id = "osac-ai-skills:bug"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["documentation"]
-  id = "osac-ai-skills/documentation"
+  id = "osac-ai-skills:documentation"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["duplicate"]
-  id = "osac-ai-skills/duplicate"
+  id = "osac-ai-skills:duplicate"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["enhancement"]
-  id = "osac-ai-skills/enhancement"
+  id = "osac-ai-skills:enhancement"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["good first issue"]
-  id = "osac-ai-skills/good first issue"
+  id = "osac-ai-skills:good first issue"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["help wanted"]
-  id = "osac-ai-skills/help wanted"
+  id = "osac-ai-skills:help wanted"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["invalid"]
-  id = "osac-ai-skills/invalid"
+  id = "osac-ai-skills:invalid"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["question"]
-  id = "osac-ai-skills/question"
+  id = "osac-ai-skills:question"
 }
 
 import {
   to = module.repo_osac_ai_skills.github_issue_label.repo_labels["wontfix"]
-  id = "osac-ai-skills/wontfix"
+  id = "osac-ai-skills:wontfix"
 }
 
 module "repo_osac_dashboards" {
