@@ -61,6 +61,20 @@ module "repo_github_config" {
   require_code_owner_reviews = true
   dismiss_stale_reviews      = true
 
+  # The secrets of apply.yaml (the key of the organization's configuration app and the AWS keys of the state) live in this
+  # environment and only the default branch may use it. A secret of the repository itself is readable by a workflow of any
+  # branch, which anyone with write access can push without a pull request.
+  environments = [
+    {
+      name = "tofu"
+      deployment_branch_policy = {
+        protected_branches     = false
+        custom_branch_policies = true
+      }
+      branch_patterns = ["main"]
+    }
+  ]
+
   contributor_teams = local.contributor_teams
   teams = [
     {

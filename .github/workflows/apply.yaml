@@ -51,6 +51,9 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
+    # The secrets below are secrets of this environment, which only main may use (environments in repositories.tf). A
+    # run from another branch, a manual one included, fails here before it can read them.
+    environment: tofu
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
