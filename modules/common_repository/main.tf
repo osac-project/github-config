@@ -279,6 +279,25 @@ resource "github_repository_environment" "env" {
   depends_on = [github_repository.repo]
 }
 
+resource "github_repository_environment_deployment_policy" "env_branch" {
+  # Skip archived repos (GitHub rejects writes with 409)
+  for_each = var.archived ? {} : {
+    for pair in flatten([
+      for env in var.environments : [
+        for pattern in env.branch_patterns : {
+          key         = "${env.name}/${pattern}"
+          environment = env.name
+          pattern     = pattern
+        }
+      ]
+    ]) : pair.key => pair
+  }
+
+  repository     = var.name
+  environment    = github_repository_environment.env[each.value.environment].environment
+  branch_pattern = each.value.pattern
+}
+
 resource "github_repository_collaborators" "repo_collaborators" {
   repository = var.name
 
